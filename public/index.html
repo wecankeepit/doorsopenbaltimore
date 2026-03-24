@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doors Open Baltimore - Email Verification</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background-color: #FFD700;
+            color: #000;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: #666;
+        }
+        
+        .status {
+            font-size: 1.1em;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .app-link {
+            display: inline-block;
+            background-color: #000;
+            color: #FFD700;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+        
+        .app-link:hover {
+            background-color: #333;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚪 DOORS OPEN BALTIMORE</h1>
+        <p class="subtitle">Email Verification</p>
+        
+        <div id="status" class="status loading">
+            Processing your sign-in link...
+        </div>
+        
+        <div id="content">
+            <p>Please wait while we verify your email and sign you in.</p>
+        </div>
+        
+        <div class="footer">
+            <p>If you're having trouble, please try opening this link on your mobile device where the Doors Open Baltimore app is installed.</p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    
+    <script>
+        // Firebase configuration - using proper API key and config
+        const firebaseConfig = {
+            apiKey: "YOUR-ANDROID-API-KEY",
+            authDomain: "your-firebase-project-id.firebaseapp.com",
+            projectId: "your-firebase-project-id",
+            storageBucket: "your-firebase-project-id.firebasestorage.app",
+            messagingSenderId: "YOUR-MESSAGING-SENDER-ID",
+            appId: "YOUR-ANDROID-APP-ID"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        
+        const statusDiv = document.getElementById('status');
+        const contentDiv = document.getElementById('content');
+        
+        function updateStatus(message, type) {
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+        }
+        
+        function updateContent(html) {
+            contentDiv.innerHTML = html;
+        }
+
+        console.log('🚀 Firebase initialized, checking sign-in link...');
+        console.log('📍 Current URL:', window.location.href);
+        console.log('🔍 Is sign-in link?', auth.isSignInWithEmailLink(window.location.href));
+
+            // Check if this is a sign-in link
+            if (auth.isSignInWithEmailLink(window.location.href)) {
+                updateStatus('Processing magic link...', 'loading');
+                console.log('🔗 Processing sign-in link:', window.location.href);
+                
+                // Try to get email and sessionId from URL parameters first, then localStorage
+                const urlParams = new URLSearchParams(window.location.search);
+                let email = urlParams.get('email');
+                let sessionId = urlParams.get('sessionId');
+                console.log('📧 Email from URL params:', email);
+                console.log('🆔 Session ID from URL params:', sessionId);
+                
+                if (!email) {
+                    email = window.localStorage.getItem('emailForSignIn');
+                    console.log('📧 Email from localStorage:', email);
+                }
+                
+                // If no email found, prompt user
+                if (!email) {
+                    console.log('❌ No email found, prompting user');
+                    email = window.prompt('Please provide your email for confirmation');
+                    console.log('📧 Email from user prompt:', email);
+                }
+                
+                if (email) {
+                    updateStatus('Completing sign-in...', 'loading');
+                    updateContent(`
+                        <p><strong>Magic Link Verified!</strong></p>
+                        <p>Completing your authentication...</p>
+                        <div style="margin-top: 20px; padding: 15px; background-color: #e8f5e9; border-radius: 5px;">
+                            <strong>🔐 Signing you in...</strong><br>
+                            Please wait while we complete the authentication process.
+                        </div>
+                    `);
+                    
+                    // Complete the sign-in with Firebase Auth
+                    console.log('🔐 Attempting signInWithEmailLink with:', email, window.location.href);
+                    auth.signInWithEmailLink(email, window.location.href)
+                        .then(async (result) => {
+                            console.log('✅ Sign-in successful:', result.user.email);
+                            
+                            // Set the magic link status for the mobile app to detect
+                            if (sessionId) {
+                                try {
+                                    const statusResponse = await fetch('https://us-central1-your-firebase-project-id.cloudfunctions.net/setMagicLinkStatus', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                        },
+                                        body: JSON.stringify({
+                                            sessionId: sessionId,
+                                            email: result.user.email,
+                                            authenticated: true
+                                        })
+                                    });
+                                    
+                                    if (statusResponse.ok) {
+                                        console.log('✅ Magic link status set for session:', sessionId);
+                                    } else {
+                                        console.error('❌ Failed to set magic link status');
+                                    }
+                                } catch (error) {
+                                    console.error('❌ Error setting magic link status:', error);
+                                }
+                            }
+                            
+                            updateStatus('✅ Sign-in successful!', 'success');
+                            updateContent(`
+                                <p><strong>Welcome!</strong> You have been successfully signed in.</p>
+                                <div style="margin-top: 20px; padding: 15px; background-color: #e8f5e9; border-radius: 5px;">
+                                    <strong>📱 Return to Your Mobile App</strong><br>
+                                    Your mobile app should automatically detect that you're signed in.
+                                    <br><br>
+                                    <strong>📋 Next Steps:</strong><br>
+                                    1. Return to your mobile device<br>
+                                    2. The app should automatically sign you in<br>
+                                    3. You can now close this page
+                                </div>
+                                <p><small>You can safely close this page and return to the mobile app.</small></p>
+                            `);
+                        })
+                        .catch((error) => {
+                            console.error('❌ Sign-in error:', error);
+                            console.error('❌ Error details:', error.code, error.message);
+                            updateStatus('❌ Sign-in failed', 'error');
+                            updateContent(`
+                                <p><strong>Error:</strong> ${error.message}</p>
+                                <p><strong>Error Code:</strong> ${error.code}</p>
+                                <p>Please try requesting a new sign-in link from the app.</p>
+                                <div style="margin-top: 15px; padding: 10px; background-color: #ffebee; border-radius: 5px; font-size: 12px;">
+                                    <strong>Debug Info:</strong><br>
+                                    Email: ${email}<br>
+                                    URL: ${window.location.href}<br>
+                                    Error: ${error.code} - ${error.message}
+                                </div>
+                            `);
+                        });
+                } else {
+                    updateStatus('❌ Email required', 'error');
+                    updateContent(`
+                        <p>Email address is required to complete sign-in.</p>
+                        <p>Please try requesting a new sign-in link from the app.</p>
+                    `);
+                }
+            } else {
+            // Not a sign-in link
+            console.log('❌ Not detected as a sign-in link');
+            updateStatus('ℹ️ Welcome to Doors Open Baltimore', 'loading');
+            updateContent(`
+                <p>This page is used for email verification.</p>
+                <p>If you're trying to sign in, please use the link from your email.</p>
+                <p>To get started, download the Doors Open Baltimore app on your mobile device.</p>
+                <div style="margin-top: 15px; padding: 10px; background-color: #f0f0f0; border-radius: 5px; font-size: 12px;">
+                    <strong>Debug Info:</strong><br>
+                    Current URL: ${window.location.href}<br>
+                    Is sign-in link: ${auth.isSignInWithEmailLink(window.location.href)}
+                </div>
+            `);
+        }
+    </script>
+</body>
+</html>
