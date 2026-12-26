@@ -1,0 +1,57 @@
+:root { color-scheme: light; --mine: #8000ff; --bg: color-mix(in srgb, var(--mine) 22%, white); }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 560px; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: #000;
+  font: 700 16px/1.35 system-ui, sans-serif; padding-bottom: 88px; }
+html { background: #eee; }
+#strip { margin: 0; padding: 6px 16px; background: #000; color: #fff; font-size: 13px; text-align: center; }
+#strip input { font: inherit; background: #fff; color: #000; border: 0; padding: 2px 4px; margin-left: 4px; }
+main { padding: 16px; }
+h1 { font-size: 36px; font-weight: 900; letter-spacing: -1px; line-height: 1.1; margin: 0; }
+h2 { font-size: 24px; font-weight: 900; letter-spacing: -.5px; line-height: 1.15; margin: 0 0 14px; overflow-wrap: anywhere; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.hello { font-size: 18px; margin: 4px 0 12px; }
+.ask { text-align: center; margin: 16px 0; }
+.meta { margin: 20px 0 4px; }
+.arrow { display: inline-block; font-size: 22px; line-height: 1; margin-left: 6px; }
+.card { background: #fff; border: 2px solid #000; padding: 16px; }
+.card + .card { margin-top: 16px; }
+button, .button { display: block; width: 100%; font: inherit; color: #000; background: #d0d0d0; border: 2px solid #000;
+  padding: 9px 12px; margin-top: 8px; text-align: center; text-decoration: none; cursor: pointer; border-radius: 0; }
+button:hover:not(:disabled), .button:hover { background: #bbb; }
+button:disabled { background: #eee; color: #555; border-color: #777; cursor: default; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+button.icon { width: auto; margin: 0; padding: 4px 8px; background: none; border: 0; font-size: 26px; line-height: 1; }
+button.small { width: auto; display: inline-block; margin: 0; padding: 4px 10px; font-size: 13px; }
+button.main { background: #000; color: #fff; }
+button.main:hover:not(:disabled) { background: #333; }
+input[type=text], input[type=search], input[type=number], select { width: 100%; font: inherit; color: #000; background: #fff;
+  border: 2px solid #000; border-radius: 0; padding: 10px; }
+label.check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+label.check input { width: 20px; height: 20px; accent-color: #000; }
+.field { display: block; margin: 14px 0; }
+.field > span { display: block; margin-bottom: 4px; font-size: 14px; }
+.medal { flex: none; background: #000; color: #fff; padding: 6px 10px; font-weight: 900; }
+.name { display: inline-block; font-size: 28px; font-weight: 900; line-height: 1.2; padding: 8px 12px; margin-bottom: 8px; overflow-wrap: anywhere; }
+.stars { display: flex; margin-top: 8px; }
+.stars button { width: auto; flex: 1; background: none; border: 0; margin: 0; padding: 0; font-size: 34px; line-height: 1.2; }
+.clear { font-size: 24px; font-weight: 900; text-align: center; padding: 32px; }
+.msg { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 16px; }
+.msg.own { align-items: flex-end; }
+.msg small { font-size: 12px; font-weight: 700; }
+.msg p { margin: 3px 0; padding: 12px; border: 2px solid #000; max-width: 80%; overflow-wrap: anywhere; }
+.msg.hidden p { opacity: .45; }
+form.say { display: flex; gap: 8px; }
+form.say button { width: auto; margin: 0; }
+.note { font-weight: 500; font-size: 14px; }
+.note a { color: inherit; }
+nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; display: flex;
+  background: var(--bg); border-top: 2px solid #000; padding: 4px 4px max(4px, env(safe-area-inset-bottom)); }
+nav button { flex: 1; min-width: 0; margin: 0; background: none; border: 0; font-size: 13px; line-height: 1.2; padding: 6px 2px; }
+nav button b { display: block; font-size: 24px; font-weight: 900; }
+nav button[aria-current] { background: #fff; outline: 2px solid #000; outline-offset: -2px; }
+#toast { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); width: max-content; max-width: min(520px, 92vw);
+  background: #000; color: #fff; padding: 10px 14px; text-align: center; z-index: 2; }
+#toast:empty { display: none; }
+dialog { border: 2px solid #000; border-radius: 0; padding: 20px; width: min(480px, 92vw); color: #000; background: #fff; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+[hidden] { display: none !important; }

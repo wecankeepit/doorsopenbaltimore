@@ -1,0 +1,115 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isVolunteer(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.keys().hasAny(['roles']) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.roles.keys().hasAny(['volunteer_2025']) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.roles.volunteer_2025 == true;
+    }
+
+    function isAdmin(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.keys().hasAny(['roles']) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.roles.keys().hasAny(['admin_2025']) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.roles.admin_2025 == true;
+    }
+
+    function isVolunteerOrAdmin(userId) {
+      return isVolunteer(userId) || isAdmin(userId);
+    }
+
+    // Sites: authenticated read, admin delete only
+    match /sites/{document=**} {
+      allow read: if request.auth != null;
+      allow delete: if request.auth != null && isAdmin(request.auth.uid);
+      allow create, update: if false;
+    }
+
+    // Check-in queue: volunteers and admins manage, explorers manage own entry
+    match /sites/{siteId}/checkInQueue/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null &&
+        (request.auth.uid == userId || isVolunteerOrAdmin(request.auth.uid));
+      allow delete: if request.auth != null &&
+        (request.auth.uid == userId || isVolunteerOrAdmin(request.auth.uid));
+    }
+
+    // Check-ins: authenticated users create; volunteers/admins manage
+    match /checkIns/{checkInId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null &&
+        (request.auth.uid == resource.data.explorerId || isVolunteerOrAdmin(request.auth.uid));
+    }
+
+    // Users: owner can read own doc; writes restricted to non-privileged fields
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId
+                   && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['roles', 'isDeletedByAdmin']);
+      allow read: if request.auth != null && isAdmin(request.auth.uid);
+      allow write: if request.auth != null && isAdmin(request.auth.uid);
+    }
+
+    // Group chat: authenticated read/create; delete own messages only
+    match /groupChat/{messageId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && isAdmin(request.auth.uid);
+      allow delete: if request.auth != null &&
+        request.auth.uid == resource.data.userId;
+    }
+
+    // Admin settings: authenticated read, admin write
+    match /adminSettings/{settingId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin(request.auth.uid);
+    }
+
+    // Volunteer check-in: authenticated create/read, no update/delete
+    match /volunteerCheckIn/{checkInId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow update, delete: if false;
+    }
+
+    // Ratings: owner manages own; admins read all
+    match /ratings/{ratingId} {
+      allow read: if request.auth != null &&
+        (resource == null || request.auth.uid == resource.data.userId || isAdmin(request.auth.uid));
+      allow create, update: if request.auth != null &&
+        request.auth.uid == request.resource.data.userId &&
+        ratingId == request.resource.data.userId + '_' + request.resource.data.siteId &&
+        request.resource.data.rating is int &&
+        request.resource.data.rating >= 1 &&
+        request.resource.data.rating <= 5;
+      allow delete: if request.auth != null &&
+        resource != null && request.auth.uid == resource.data.userId;
+    }
+
+    // Button logs: authenticated create for analytics; admin read
+    match /buttonLogs/{logId} {
+      allow create: if request.auth != null &&
+        request.resource.data.userId == request.auth.uid;
+      allow read: if request.auth != null && isAdmin(request.auth.uid);
+      allow update, delete: if false;
+    }
+
+    // SMS tracking: internal use via Cloud Functions only
+    match /smsTracking/{document} {
+      allow read, write: if false;
+    }
+
+    // Magic link sessions: internal use via Cloud Functions only
+    match /magicLinkSessions/{document} {
+      allow read, write: if false;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
