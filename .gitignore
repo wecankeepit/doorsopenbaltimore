@@ -3,3 +3,5 @@ node_modules/
 .firebaserc
 .env
 .DS_Store
+dist/
+functions/site.json

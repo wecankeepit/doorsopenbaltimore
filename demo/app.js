@@ -1,6 +1,7 @@
 // Doors Open Baltimore: a frozen demo of a 2025 pilot app.
-// No server, no accounts, no outside code. Everyone except you is made up,
-// and everything you do stays in this browser.
+// No accounts, no outside code, and no server but the prompt box's (box.js).
+// Everyone except you is made up, and what you enter stays in this browser:
+// data-private marks it, and the prompt box leaves out what is marked so.
 "use strict";
 
 const COLORS = {
@@ -101,14 +102,15 @@ function ask(...content) {
 }
 const closeDialog = () => $("dialog").close();
 
-const header = (title) => el("div", { className: "row" }, el("h1", {}, title),
-  button("⚙", settings, { className: "icon", ariaLabel: "Settings", title: "SETTINGS" }));
+// data-part names a part of the page for the question marks (story.parts.json).
+const header = (title, part) => el("div", { className: "row" }, el("h1", { "data-part": part }, title),
+  button("⚙", () => settings(), { "data-part": "settings", className: "icon", ariaLabel: "Settings", title: "SETTINGS" }));
 
 function siteMeta(site) {
   const { miles, bearing } = measure(site);
   const arrow = el("span", { className: "arrow", role: "img", ariaLabel: COMPASS[Math.round(bearing / 45) % 8] }, "↑");
   arrow.style.transform = `rotate(${bearing}deg)`;
-  return el("div", { className: "row meta" }, el("span", {}, `${miles.toFixed(1)} mi`, arrow), el("span", {}, hoursText(site)));
+  return el("div", { className: "row meta" }, el("span", { "data-part": "distance" }, `${miles.toFixed(1)} mi`, arrow), el("span", {}, hoursText(site)));
 }
 const siteLinks = (site) => [
   el("a", { className: "button", href: site.url, target: "_blank", rel: "noopener noreferrer" }, "ABOUT"),
@@ -136,7 +138,7 @@ function starRow(index) {
 
 function doorsScreen() {
   const list = el("div");
-  const title = header("");
+  const title = header("", "title");
   function fill() {
     const found = sites.map((site, index) => ({ site, index, miles: measure(site).miles }))
       .filter(({ site }) => (!openOnly || isOpen(site)) && `${site.name} ${site.address}`.toLowerCase().includes(query.trim().toLowerCase()))
@@ -153,8 +155,8 @@ function doorsScreen() {
     oninput: (event) => { query = event.target.value; fill(); } });
   const only = el("input", { type: "checkbox", checked: openOnly, onchange: (event) => { openOnly = event.target.checked; fill(); } });
   fill();
-  return [title, el("p", { className: "hello" }, hello), el("p", { className: "ask" }, invite), search,
-    el("div", { className: "row meta" }, el("label", { className: "check" }, only, "OPEN NOW"),
+  return [title, el("p", { className: "hello", "data-private": "" }, hello), el("p", { className: "ask" }, invite), search,
+    el("div", { className: "row meta" }, el("label", { className: "check", "data-part": "doors" }, only, "OPEN NOW"),
       button(position ? "FROM: YOU" : `FROM: ${start.name}`, locate, { className: "small", title: "Change where distances start" })),
     list];
 }
@@ -167,7 +169,7 @@ function doorCard(site, index) {
   return el("section", {}, siteMeta(site), el("div", { className: "card" },
     el("div", { className: "row" }, el("h2", {}, site.name.toUpperCase()),
       visit >= 0 && el("span", { className: "medal", title: `DOOR NUMBER ${visit + 1}` }, `★ ${visit + 1}`)),
-    button(label, () => arrive(index), { disabled: here || (visit >= 0 && !isStaff()) }), siteLinks(site)));
+    button(label, () => arrive(index), { "data-part": "here", disabled: here || (visit >= 0 && !isStaff()) }), siteLinks(site)));
 }
 
 function locate() {
@@ -212,12 +214,12 @@ function openedScreen() {
 }
 
 function explorerScreen() {
-  const parts = [header(`OPENED (${state.visits.length})`)];
+  const parts = [header(`OPENED (${state.visits.length})`, "opened")];
   if (state.here !== null) {
     const site = sites[state.here], greeter = greeterAt(state.here);
-    parts.push(el("p", { className: "hello" }, `WELCOME TO ${site.name.toUpperCase()}, ${state.name}`),
+    parts.push(el("p", { className: "hello", "data-private": "" }, `WELCOME TO ${site.name.toUpperCase()}, ${state.name}`),
       el("p", { className: "ask" }, "KNOCK, KNOCK, WHO'S HERE TO GREET YOU AND CHECK YOU IN?"),
-      el("div", { className: "row meta" }, el("span", {}, `FIND: ${greeter.color}`), el("span", {}, "ANY MOMENT NOW")),
+      el("div", { className: "row meta" }, el("span", { "data-part": "colors" }, `FIND: ${greeter.color}`), el("span", {}, "ANY MOMENT NOW")),
       el("div", { className: "card" }, nameTag(greeter.name, greeter.color),
         button("LEAVE BEFORE CHECK-IN", () => { state.here = null; render(); toast("YOU LEFT THE CHECK-IN QUEUE"); })));
     later(6000, () => {
@@ -227,7 +229,7 @@ function explorerScreen() {
       toast(`${greeter.name} CHECKED YOU IN AT ${site.name.toUpperCase()}!`);
     });
   } else {
-    parts.push(el("p", { className: "hello" }, `GOOD ${partOfDay()}, ${state.name}`));
+    parts.push(el("p", { className: "hello", "data-private": "" }, `GOOD ${partOfDay()}, ${state.name}`));
     if (!state.visits.length) parts.push(el("p", { className: "ask" }, "NO DOORS OPENED YET."), button("FIND A DOOR", () => go("doors"), { className: "main" }));
   }
   if (state.visits.length) parts.push(el("p", { className: "ask" }, "DID YOU LIKE THESE DOORS? PLEASE GIVE EACH ONE A STAR RATING AFTER VISITING."));
@@ -240,7 +242,7 @@ function explorerScreen() {
 }
 
 function volunteerScreen() {
-  const parts = [header(`OPENED (${state.served.length})`)];
+  const parts = [header(`OPENED (${state.served.length})`, "volunteer")];
   if (state.here === null) {
     parts.push(el("p", { className: "ask" }, "CHOOSE THE DOOR WHERE YOU'LL WELCOME EXPLORERS."), button("CHOOSE A DOOR", () => go("doors"), { className: "main" }));
     return parts;
@@ -257,12 +259,12 @@ function volunteerScreen() {
     save();
     fill();
   });
-  parts.push(el("p", { className: "hello" }, `THANKS FOR SERVING AS A VOLUNTEER AT ${sites[state.here].name.toUpperCase()}, ${state.name}`),
+  parts.push(el("p", { className: "hello", "data-private": "" }, `THANKS FOR SERVING AS A VOLUNTEER AT ${sites[state.here].name.toUpperCase()}, ${state.name}`),
     el("p", { className: "ask" }, "KNOCK, KNOCK, WHO'S WAITING TO BE CHECKED IN?"), waiting,
     el("p", { className: "ask" }, "SOMEONE WITHOUT THE APP?"), button("NO-APP CHECK-IN", noAppCheckIn),
     button("MOVE TO ANOTHER DOOR", () => { state.here = null; state.queue = []; go("doors"); }));
   if (state.served.length) parts.push(el("p", { className: "ask" }, `YOU HAVE WELCOMED ${census(state.served)}`));
-  state.served.slice(-5).reverse().forEach((person) => parts.push(el("div", { className: "card" }, el("div", { className: "row" },
+  state.served.slice(-5).reverse().forEach((person) => parts.push(el("div", { className: "card", "data-private": "" }, el("div", { className: "row" },
     el("span", {}, person.name + (person.party > 1 ? ` (${person.party})` : "")), el("span", {}, clockText(person.time))))));
   return parts;
 }
@@ -270,7 +272,7 @@ const census = (list) => list.reduce((sum, person) => sum + person.party, 0);
 
 function waitingCard(person) {
   const drop = () => { state.queue = state.queue.filter((other) => other !== person); };
-  return el("section", {}, el("div", { className: "row meta" }, el("span", {}, `FIND: ${person.color}`),
+  return el("section", {}, el("div", { className: "row meta" }, el("span", { "data-part": "colors" }, `FIND: ${person.color}`),
     button("REMOVE", () => { drop(); render(); }, { className: "small", ariaLabel: `Remove ${person.name}` })),
   el("div", { className: "card" }, nameTag(person.name + (person.party > 1 ? ` (${person.party})` : ""), person.color),
     button(`CHECK IN ${person.name}`, () => { drop(); welcome(person.name, person.party); })));
@@ -306,7 +308,7 @@ function chatScreen() {
     const text = el("p", {}, message.text);
     text.style.background = COLORS[message.color];
     text.style.color = inkOn(message.color);
-    return el("div", { className: `msg${message.own ? " own" : ""}${message.hidden ? " hidden" : ""}` },
+    return el("div", { className: `msg${message.own ? " own" : ""}${message.hidden ? " hidden" : ""}`, ...(message.own && { "data-private": "" }) },
       el("small", {}, `${message.from}${message.site === null ? "" : ` FROM ${sites[message.site].name.toUpperCase()}`}`), text,
       el("small", {}, message.wait ? `OTHERS SEE THIS IN ${message.wait}S` : clockText(message.time)),
       admin && button(message.hidden ? "SHOW" : "HIDE", () => { message.hidden = !message.hidden; save(); fill(); }, { className: "small" }));
@@ -328,7 +330,7 @@ function chatScreen() {
   });
   const text = el("input", { type: "text", maxLength: 200, placeholder: "OPEN SPEECH OPENS DOORS...", ariaLabel: "Message", disabled: state.chatOff });
   fill();
-  return [header("GROUP CHAT"),
+  return [header("GROUP CHAT", "chat"),
     el("p", { className: "hello" }, `EVERYONE HERE IS MADE UP. NEW MESSAGES WAIT ${state.delay} SECONDS SO AN ADMIN CAN HIDE THEM.`),
     admin && button(state.chatOff ? "TURN THE CHAT BACK ON" : "SOS: TURN THE WHOLE CHAT OFF", () => { state.chatOff = !state.chatOff; render(); }),
     el("div", { className: "meta" }, log),
@@ -352,7 +354,7 @@ function logsScreen() {
   const rows = sites.map((site, index) => ({ site,
     count: 12 + (index * 37) % 83 + census(state.served.filter((person) => person.site === index))
       + (state.visits.some((visit) => visit.site === index) ? 1 : 0) })).sort((a, b) => b.count - a.count);
-  return [header("LOGS"), el("p", { className: "hello" }, `WHICH DOORS ARE OPEN TODAY? CENSUS ${rows.reduce((sum, row) => sum + row.count, 0)}`),
+  return [header("LOGS", "logs"), el("p", { className: "hello" }, `WHICH DOORS ARE OPEN TODAY? CENSUS ${rows.reduce((sum, row) => sum + row.count, 0)}`),
     el("p", { className: "note" }, "These counts are made up, plus your own check-ins."),
     rows.map(({ site, count }) => el("div", { className: "card" }, el("div", { className: "row" }, el("span", {}, site.name.toUpperCase()), el("span", {}, String(count)))))];
 }
@@ -371,22 +373,24 @@ function settings() {
   const color = choice(state.color, Object.keys(COLORS).map((key) => [key, key]));
   const delay = choice(String(state.delay), [2, 5, 10, 30].map((n) => [String(n), `${n} SECONDS`]));
   const field = (label, control) => el("label", { className: "field" }, el("span", {}, label), control);
-  ask(el("form", { onsubmit: (event) => {
+  const form = el("form", { onsubmit: (event) => {
     event.preventDefault();
     if (!name.value.trim()) return;
     if (role.value !== state.role) { state.here = null; state.queue = []; state.tab = "doors"; }
     Object.assign(state, { name: name.value.trim().toUpperCase(), role: role.value, color: color.value, delay: Number(delay.value) });
-    closeDialog();
+    if (!first) closeDialog();
     render();
   } },
   el("h2", {}, first ? "ARE YOU READY TO NAVIGATE DOORS OPEN BALTIMORE?" : "SETTINGS"),
   el("p", { className: "note" }, `A frozen, unofficial demo of a pilot app for ${eventName}. The event is over and the doors, hours and links may have changed. `
-    + "Everyone else here is made up. What you enter stays in this browser."),
+    + "Everyone else here is made up. Your name, visits and messages stay in this browser."),
   field("WHAT NAME SHOULD WE USE TO GREET YOU?", name), field("YOUR ROLE", role), !first && field("YOUR COLOR", color),
   !first && state.role === "admin" && field("CHAT DELAY", delay),
   el("button", { className: "main" }, first ? "OPEN DOORS" : "SAVE"),
   !first && button("START OVER AND ERASE EVERYTHING", () => { state = structuredClone(FRESH); position = null; query = ""; openOnly = false; closeDialog(); render(); }),
-  !first && button("CLOSE", closeDialog)));
+  !first && button("CLOSE", closeDialog));
+  if (first) return el("div", { className: "card", "data-private": "" }, form);
+  ask(form);
 }
 
 // ---------- drawing ----------
@@ -414,12 +418,10 @@ function render() {
   document.documentElement.style.setProperty("--mine", COLORS[state.color]);
   $("clock").value = state.clock;
   const screen = { doors: doorsScreen, opened: openedScreen, balt: chatScreen, logs: logsScreen }[state.tab] || doorsScreen;
-  $("main").replaceChildren(...(state.name ? screen() : [el("h1", {}, "DOORS OPEN BALTIMORE")]).flat().filter(Boolean));
+  $("main").replaceChildren(...(state.name ? screen() : [el("h1", { "data-part": "title" }, "DOORS OPEN BALTIMORE"), settings()]).flat().filter(Boolean));
   tabs();
   $("tabs").hidden = !state.name;
-  if (!state.name) settings();
 }
 
 $("clock").addEventListener("change", (event) => { state.clock = event.target.value || FRESH.clock; render(); });
-$("dialog").addEventListener("close", () => { if (!state.name) settings(); });
 render();

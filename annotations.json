@@ -1,0 +1,619 @@
+[
+ {
+  "id": "a001",
+  "date": "2025-09-09",
+  "subject": "human",
+  "text": "On one day in autumn, buildings around the city open their doors to anybody. The human collects them from the event’s own website. At first about a third of them are missing, and they don’t give up until all are there.",
+  "about": [
+   {
+    "part": "doors"
+   }
+  ]
+ },
+ {
+  "id": "a002",
+  "date": "2025-09-10",
+  "subject": "human",
+  "text": "An app for this day could notice by itself when someone arrives at one of the buildings. The human first wants to know what such an app would have to know.",
+  "about": [
+   {
+    "part": "title"
+   },
+   {
+    "part": "pilot"
+   }
+  ]
+ },
+ {
+  "id": "a003",
+  "date": "2025-09-10",
+  "subject": "human",
+  "text": "Each building has its own hours. The human has them looked up anew each time and not written down once and for all, because they may change.",
+  "about": [
+   {
+    "part": "doors"
+   },
+   {
+    "part": "pilot"
+   }
+  ]
+ },
+ {
+  "id": "a004",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "The app opens with a list of the places, the closest one at the top. It counts from where the visitor is at the moment, and whatever is closed at that hour doesn’t have to be shown.",
+  "about": [
+   {
+    "part": "doors"
+   },
+   {
+    "part": "distance"
+   }
+  ]
+ },
+ {
+  "id": "a005",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "When people arrive somewhere, they say so with a button on the card of that place. All the cards are white, and only the one where the visitor is now takes on a color.",
+  "about": [
+   {
+    "part": "here"
+   }
+  ]
+ },
+ {
+  "id": "a006",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "On a dark color black letters can’t be read. So the program should choose black or white, whichever stands out better.",
+  "about": [
+   {
+    "part": "colors"
+   }
+  ]
+ },
+ {
+  "id": "a007",
+  "date": "2025-09-14",
+  "approximate": true,
+  "subject": "human",
+  "text": "The way to a building is shown by the map that people have on their phone anyway. The human tries it out and is led to another building of the same name, a long way off. So the pilot app sends the postal code along.",
+  "about": [
+   {
+    "part": "pilot"
+   },
+   {
+    "part": "doors"
+   }
+  ]
+ },
+ {
+  "id": "a008",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "One tap must be enough to start on the way. The human doesn’t accept any detour here.",
+  "about": [
+   {
+    "part": "doors"
+   }
+  ]
+ },
+ {
+  "id": "a009",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "There are ten colors that are easy to tell apart. In the pilot app everybody gets theirs by chance.",
+  "about": [
+   {
+    "part": "colors"
+   },
+   {
+    "part": "pilot"
+   }
+  ]
+ },
+ {
+  "id": "a010",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "How many places are in the list is always to be seen.",
+  "about": [
+   {
+    "part": "doors"
+   }
+  ]
+ },
+ {
+  "id": "a011",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "A switch hides everything that isn’t open right now. Only the time of day counts for this, not the date.",
+  "about": [
+   {
+    "part": "doors"
+   },
+   {
+    "part": "clock"
+   }
+  ]
+ },
+ {
+  "id": "a012",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "Nothing is to be round. The human likes the plain, heavy style of concrete buildings for this app, and so even the switch gets corners.",
+  "about": [
+   {
+    "part": "title"
+   }
+  ]
+ },
+ {
+  "id": "a013",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "The hours are written as briefly as possible, with the letter for morning or afternoon only once if it is the same for both. Inside the card they get in the way of the name, so they are put above it on the right, across from the distance.",
+  "about": [
+   {
+    "part": "doors"
+   }
+  ]
+ },
+ {
+  "id": "a014",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "The list can be narrowed down by typing, and it gets shorter with every letter.",
+  "about": [
+   {
+    "part": "doors"
+   }
+  ]
+ },
+ {
+  "id": "a015",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "Now both sides have to come together. A visitor says that they are here, and a volunteer at the same place has to learn of it.",
+  "about": [
+   {
+    "part": "opened"
+   },
+   {
+    "part": "volunteer"
+   }
+  ]
+ },
+ {
+  "id": "a016",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "One can come back to a place as often as one likes, but one is only checked in there once.",
+  "about": [
+   {
+    "part": "opened"
+   }
+  ]
+ },
+ {
+  "id": "a017",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "Collecting places should feel a little like a game. The number of each visit becomes a sort of medal. The human leaves out any movement and only asks for the shape of a star, which takes several attempts until it is big enough and not too thin.",
+  "about": [
+   {
+    "part": "opened"
+   }
+  ]
+ },
+ {
+  "id": "a018",
+  "date": "2025-09-14",
+  "subject": "human",
+  "text": "Then the color spreads. It no longer belongs to a single card but fills the whole screen behind the cards, down to the bottom edge, and everything written on it follows in black or white.",
+  "about": [
+   {
+    "part": "colors"
+   }
+  ]
+ },
+ {
+  "id": "a019",
+  "date": "2025-09-15",
+  "subject": "human",
+  "text": "Volunteers aren’t just greeted, they are thanked, and by name. The small pictures that had been put beside the greeting are taken out again.",
+  "about": [
+   {
+    "part": "volunteer"
+   }
+  ]
+ },
+ {
+  "id": "a020",
+  "date": "2025-09-15",
+  "subject": "human",
+  "text": "The human tries out how it looks when everything is written in capital letters. It stays that way, and the full stops at the end of instructions disappear too.",
+  "about": [
+   {
+    "part": "title"
+   }
+  ]
+ },
+ {
+  "id": "a021",
+  "date": "2025-09-15",
+  "subject": "human",
+  "text": "Perhaps nobody comes to check one in. Then one can go on, and the place returns to the list as if one hadn’t been there.",
+  "about": [
+   {
+    "part": "opened"
+   }
+  ]
+ },
+ {
+  "id": "a022",
+  "date": "2025-09-16",
+  "subject": "human",
+  "text": "Whoever announces themselves at the next place without having been checked in at the last one has evidently left it. The app should understand this without asking.",
+  "about": [
+   {
+    "part": "opened"
+   }
+  ]
+ },
+ {
+  "id": "a023",
+  "date": "2025-09-16",
+  "subject": "human",
+  "text": "Many don’t come alone. They say how many they are, and the volunteer sees it beside the name.",
+  "about": [
+   {
+    "part": "here"
+   },
+   {
+    "part": "volunteer"
+   }
+  ]
+ },
+ {
+  "id": "a024",
+  "date": "2025-09-16",
+  "subject": "human",
+  "text": "In the pilot app both sides see how long somebody has been waiting, and always in minutes.",
+  "about": [
+   {
+    "part": "pilot"
+   },
+   {
+    "part": "volunteer"
+   }
+  ]
+ },
+ {
+  "id": "a025",
+  "date": "2025-09-16",
+  "subject": "human",
+  "text": "How do two strangers find each other at a door? By the color. The visitor is told which color to look for on the volunteer’s phone, and the volunteer is told the visitor’s.",
+  "about": [
+   {
+    "part": "colors"
+   },
+   {
+    "part": "opened"
+   },
+   {
+    "part": "volunteer"
+   }
+  ]
+ },
+ {
+  "id": "a026",
+  "date": "2025-09-16",
+  "subject": "human",
+  "text": "What has been visited is listed too, with the latest at the top.",
+  "about": [
+   {
+    "part": "opened"
+   },
+   {
+    "part": "volunteer"
+   }
+  ]
+ },
+ {
+  "id": "a027",
+  "date": "2025-09-16",
+  "subject": "human",
+  "text": "After a visit one can give stars to a place. They should be large and easy to hit with a finger.",
+  "about": [
+   {
+    "part": "opened"
+   }
+  ]
+ },
+ {
+  "id": "a028",
+  "date": "2025-09-16",
+  "subject": "human",
+  "text": "In the pilot app the time of a check-in is shown in the color of the volunteer who did it. In this way a trace of the meeting remains.",
+  "about": [
+   {
+    "part": "pilot"
+   },
+   {
+    "part": "colors"
+   }
+  ]
+ },
+ {
+  "id": "a029",
+  "date": "2025-09-17",
+  "subject": "human",
+  "text": "Above the waiting list the human puts a line that sounds like somebody knocking at a door.",
+  "about": [
+   {
+    "part": "opened"
+   },
+   {
+    "part": "volunteer"
+   }
+  ]
+ },
+ {
+  "id": "a030",
+  "date": "2025-09-17",
+  "subject": "human",
+  "text": "Not everybody will have the app. A volunteer should be able to check in these people as well, and they shouldn’t have to do more for it than stand there and answer a question or two.",
+  "about": [
+   {
+    "part": "volunteer"
+   }
+  ]
+ },
+ {
+  "id": "a031",
+  "date": "2025-09-19",
+  "subject": "human",
+  "text": "For them, too, it is asked how many have come.",
+  "about": [
+   {
+    "part": "volunteer"
+   }
+  ]
+ },
+ {
+  "id": "a032",
+  "date": "2025-09-20",
+  "subject": "human",
+  "text": "The last big piece is a conversation in which everybody who is out on this day can take part. Each message has the color of the person who wrote it and says at which place they were last.",
+  "about": [
+   {
+    "part": "chat"
+   }
+  ]
+ },
+ {
+  "id": "a033",
+  "date": "2025-09-20",
+  "subject": "human",
+  "text": "Somebody has to look after it. For this there is a third role besides visitors and volunteers. A new message is held back for a short while, and in this time it can be taken out before anybody else has seen it.",
+  "about": [
+   {
+    "part": "chat"
+   }
+  ]
+ },
+ {
+  "id": "a034",
+  "date": "2025-09-20",
+  "subject": "human",
+  "text": "It isn’t meant for the helpers among themselves, the human makes clear, but for all.",
+  "about": [
+   {
+    "part": "chat"
+   }
+  ]
+ },
+ {
+  "id": "a035",
+  "date": "2025-09-20",
+  "subject": "human",
+  "text": "One’s own messages are on the right and those of the others on the left, as people are used to.",
+  "about": [
+   {
+    "part": "chat"
+   }
+  ]
+ },
+ {
+  "id": "a036",
+  "date": "2025-09-21",
+  "subject": "human",
+  "text": "A small wheel leads to the settings, from every page and for everyone. There one can change the name by which one is greeted.",
+  "about": [
+   {
+    "part": "settings"
+   }
+  ]
+ },
+ {
+  "id": "a037",
+  "date": "2025-09-21",
+  "subject": "human",
+  "text": "How long messages are held back is decided there by the person who looks after the conversation.",
+  "about": [
+   {
+    "part": "settings"
+   },
+   {
+    "part": "chat"
+   }
+  ]
+ },
+ {
+  "id": "a038",
+  "date": "2025-09-21",
+  "subject": "human",
+  "text": "If things get out of hand, all of it can be switched off at once. This must not destroy anything. When it is switched on again, every message is as it was before, shown or hidden.",
+  "about": [
+   {
+    "part": "chat"
+   }
+  ]
+ },
+ {
+  "id": "a039",
+  "date": "2025-09-21",
+  "subject": "human",
+  "text": "The words in the empty field for a message are to tempt people to write. The human rewrites them again and again, and each time doors and talking have something to do with each other.",
+  "about": [
+   {
+    "part": "chat"
+   }
+  ]
+ },
+ {
+  "id": "a040",
+  "date": "2025-09-21",
+  "subject": "human",
+  "text": "A last page is only for the person in charge. It shows which places are open and how many people have come to each of them.",
+  "about": [
+   {
+    "part": "logs"
+   }
+  ]
+ },
+ {
+  "id": "a041",
+  "date": "2025-09-22",
+  "subject": "human",
+  "text": "Could volunteers see who is on the way to them? The human talks this through, but nothing of the kind gets into the app.",
+  "about": [
+   {
+    "part": "pilot"
+   }
+  ]
+ },
+ {
+  "id": "a042",
+  "date": "2025-09-22",
+  "subject": "human",
+  "text": "The human doesn’t want pictures at the bottom of the screen. Large numbers take their place and say what is going on behind each word, and the words themselves are changed until they suit doors.",
+  "about": [
+   {
+    "part": "title"
+   },
+   {
+    "part": "doors"
+   },
+   {
+    "part": "opened"
+   },
+   {
+    "part": "chat"
+   }
+  ]
+ },
+ {
+  "id": "a043",
+  "date": "2025-09-23",
+  "subject": "human",
+  "text": "A visitor can become a volunteer during the day and the other way round. When they leave the settings, they are already greeted in their new role.",
+  "about": [
+   {
+    "part": "settings"
+   }
+  ]
+ },
+ {
+  "id": "a044",
+  "date": "2025-09-23",
+  "subject": "human",
+  "text": "Distances are given in miles, as people here are used to.",
+  "about": [
+   {
+    "part": "distance"
+   }
+  ]
+ },
+ {
+  "id": "a045",
+  "date": "2025-09-24",
+  "subject": "human",
+  "text": "In the pilot app one may return to a place where one was already checked in. It doesn’t count a second time, and the order of the visits stays as it was.",
+  "about": [
+   {
+    "part": "pilot"
+   },
+   {
+    "part": "opened"
+   }
+  ]
+ },
+ {
+  "id": "a046",
+  "date": "2025-09-24",
+  "subject": "human",
+  "text": "For a while the names of those waiting pulsed gently. The human doesn’t find it of any use and takes it out.",
+  "about": [
+   {
+    "part": "pilot"
+   }
+  ]
+ },
+ {
+  "id": "a047",
+  "date": "2025-10-08",
+  "subject": "human",
+  "text": "Even for a trial the human fears that visitors won’t take the trouble of installing something first.",
+  "about": [
+   {
+    "part": "pilot"
+   },
+   {
+    "part": "frozen"
+   }
+  ]
+ },
+ {
+  "id": "a048",
+  "date": "2026-12-25",
+  "subject": "human",
+  "text": "More than a year later the human looks back. They never want to make apps for phones again, because everything around it was a burden to them. But the work shouldn’t vanish without a trace. They ask for a last version that runs in any browser and needs no installing, even if some of it is lost.",
+  "about": [
+   {
+    "part": "frozen"
+   }
+  ]
+ },
+ {
+  "id": "a049",
+  "date": "2026-12-25",
+  "subject": "human",
+  "text": "It won’t be developed further. It is kept as it is, in case the human or somebody else feels like picking it up again one day.",
+  "about": [
+   {
+    "part": "frozen"
+   },
+   {
+    "part": "privacy"
+   }
+  ]
+ },
+ {
+  "id": "a050",
+  "date": "2026-12-25",
+  "subject": "human",
+  "text": "So that everybody can try it out, it gets an address of its own.",
+  "about": [
+   {
+    "part": "frozen"
+   },
+   {
+    "part": "title"
+   }
+  ]
+ }
+]

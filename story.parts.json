@@ -1,0 +1,20 @@
+{
+  "parts": {
+    "title": { "at": "[data-part=title]", "side": "after", "name": "Doors Open Baltimore", "whole": true, "corner": false },
+    "prompt-box": { "at": "wikiware-box .spot", "side": "after", "name": "the box at the bottom", "control": true, "corner": false },
+    "clock": { "at": "#strip label", "side": "after", "name": "the clock" },
+    "settings": { "at": "[data-part=settings]", "side": "before", "name": "name, role and color" },
+    "doors": { "at": "[data-part=doors]", "side": "after", "name": "the list of doors" },
+    "distance": { "at": "[data-part=distance]", "side": "after", "name": "the distance" },
+    "here": { "at": "[data-part=here]", "side": "after", "name": "saying you are here" },
+    "opened": { "at": "[data-part=opened]", "side": "after", "name": "being checked in, and the stars" },
+    "volunteer": { "at": "[data-part=volunteer]", "side": "after", "name": "checking others in" },
+    "colors": { "at": "[data-part=colors]", "side": "after", "name": "the colors people find each other by" },
+    "chat": { "at": "[data-part=chat]", "side": "after", "name": "the group chat" },
+    "logs": { "at": "[data-part=logs]", "side": "after", "name": "the counts" },
+    "pilot": { "name": "the phone app of the pilot" },
+    "frozen": { "name": "why it is a demo now" },
+    "privacy": { "name": "what stays private" },
+    "cost": { "name": "what it costs" }
+  }
+}
