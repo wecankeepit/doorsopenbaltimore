@@ -21,7 +21,11 @@ September 2025.
 - Keeps what you enter in your own browser. The ABOUT and NAVIGATE TO buttons
   open other websites.
 - On a site with the prompt box, what you type in that box goes to a server and
-  to AI models. Your name in the demo, your visits and your chat messages don't.
+  to AI models. The site also records how its pages are used: what was on the
+  screen, clicks and scrolling, for 90 days, and then only sums such as visits a
+  day. Your name in the demo, the doors you visit, your location and your chat
+  messages are left out of both.
+- wecankeepit's own copy also uses Google Analytics. A copy you run doesn't.
 
 ## What is in here
 

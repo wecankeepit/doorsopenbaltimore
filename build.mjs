@@ -13,7 +13,7 @@ const once = (text, old, by) => {
 rmSync('dist', { recursive: true, force: true });
 cpSync('demo', 'dist', { recursive: true, filter: (file) => !/\.d\.ts$/.test(file) });
 if (site.server) {
-  writeFileSync('dist/index.html', once(readFileSync('dist/index.html', 'utf8'), '</body>', '<script type="module" src="box.js"></script>\n</body>'));
+  writeFileSync('dist/index.html', once(readFileSync('dist/index.html', 'utf8'), '<script src="sites.js">', '<script type="module" src="box.js"></script>\n<script src="sites.js">'));
   writeFileSync('dist/box.js', once(readFileSync('dist/box.js', 'utf8'), '@SERVER@', site.server));
   // How the app came to be, for the question marks beside its parts.
   execFileSync('node', ['functions/wikiware/story.js', 'annotations.json', 'story.parts.json', 'dist/story.json'], { stdio: 'inherit' });

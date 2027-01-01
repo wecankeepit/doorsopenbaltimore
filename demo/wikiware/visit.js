@@ -3,7 +3,7 @@
  * visit.js: what a visit looked like, so that a page can be improved by being used, without anyone writing feedback.
  *
  * It keeps the screen as the person had it: where each text, button and picture sat, how large, in which colors, and
- * what it said. What someone types into a password or payment field is never read. Inside a part marked data-private the
+ * what it said. What someone types into a field is never read, only how long it is. Inside a part marked data-private the
  * words are left out and only their shape is kept. So they are inside data-ref="<id>", and the id is kept with them: for a
  * site that has the words in its own database, where the person can delete them. A page full of someone's own things can turn
  * that round: visitWatch(post, { words: 'public' }) keeps words, and names given to one element, only inside a part marked
@@ -33,10 +33,9 @@ function visitWatch(post, { words: kept = 'all' } = {}) {
     const id = plain(el.id || '') && (kept !== 'public' || el.closest('[data-public]')) ? `#${el.id}` : '';
     return el.localName.slice(0, 20) + (id || [...el.classList].filter(plain).slice(0, 2).map((c) => `.${c}`).join(''));
   };
-  const typed = (el) => {
-    const hidden = el.type === 'password' || /password|cc-|one-time/.test(el.autocomplete || '') ;
-    return hidden ? '' : String(el.value === undefined ? el.textContent : el.value || el.placeholder || '');
-  };
+  /** What a field says by itself: its hint, or the words on a button. What stands in it is the visitor's. */
+  const hintOf = (el) => String(/^(submit|button|reset)$/.test(el.type) ? el.value : el.placeholder || '');
+  const lengthOf = (el) => (el.isContentEditable ? el.textContent : /^(checkbox|radio|password)$/.test(el.type) ? '' : el.value || '').length;
   /** The part of the window that what lies in `el` can show in, as [left, top, right, bottom]: a closed menu or a scrolled list cuts off the rest. */
   function shows(el, known) {
     if (!el || el === document.body || el === document.documentElement) return [-Infinity, -Infinity, Infinity, Infinity];
@@ -73,14 +72,14 @@ function visitWatch(post, { words: kept = 'all' } = {}) {
       const press = /^(a|button|summary|select)$/.test(el.localName) || el.getAttribute('role') === 'button';
       const kind = press ? (css.display.startsWith('inline') && !background && !edge && el.textContent.trim().length > 3 ? 'link' : 'press') : /^(input|textarea)$/.test(el.localName) || el.isContentEditable ? 'type' : /^(img|svg|canvas|video)$/.test(el.localName) ? 'picture'
         : el.localName === 'iframe' ? 'frame' : background || edge ? 'box' : '';
-      const add = (r, k, lines, said) => {
+      const add = (r, k, lines, said, length = said.length) => {
         const marked = el.closest('[data-private], [data-ref]'), open = !marked && (kept !== 'public' || el.closest('[data-public]'));
         rows.push([r.left, r.top, r.width, r.height].map(Math.round).concat(k, rowOf.get(el), nameOf(el), paint(css.color), k === 'text' ? '' : background || (edge ? 'edge' : ''),
-          Math.round(parseFloat(css.fontSize)) || 0, lines, said.length, Math.round(Math.min(parseFloat(css.borderTopLeftRadius) || 0, 999)), open ? said.slice(0, 1000) : '', marked ? marked.getAttribute('data-ref') || '' : ''));
+          Math.round(parseFloat(css.fontSize)) || 0, lines, length || said.length, Math.round(Math.min(parseFloat(css.borderTopLeftRadius) || 0, 999)), open ? said.slice(0, 1000) : '', marked ? marked.getAttribute('data-ref') || '' : ''));
         return rows.length - 1;
       };
-      if (kind) rowOf.set(el, add({ left: b.left, top, width: b.width, height: bottom - top }, kind, 0, kind === 'type' ? typed(el) : kind === 'picture' ? el.getAttribute('alt') || el.getAttribute('aria-label') || '' : ''));
-      if (own.length && rows.length < MOST_ROWS) {
+      if (kind) rowOf.set(el, add({ left: b.left, top, width: b.width, height: bottom - top }, kind, 0, kind === 'type' ? hintOf(el) : kind === 'picture' ? el.getAttribute('alt') || el.getAttribute('aria-label') || '' : '', kind === 'type' ? lengthOf(el) : 0));
+      if (own.length && !el.isContentEditable && el.localName !== 'textarea' && rows.length < MOST_ROWS) {
         const range = document.createRange();
         range.setStart(own[0], 0);
         range.setEnd(own[own.length - 1], own[own.length - 1].data.length);

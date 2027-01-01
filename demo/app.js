@@ -1,7 +1,8 @@
 // Doors Open Baltimore: a frozen demo of a 2025 pilot app.
 // No accounts, no outside code, and no server but the prompt box's (box.js).
 // Everyone except you is made up, and what you enter stays in this browser:
-// data-private marks it, and the prompt box leaves out what is marked so.
+// data-private marks it, and the prompt box and its record of a visit leave out what is marked so.
+// So does whatever shows it again: the doors you were at, and the list once it is sorted from where you are.
 "use strict";
 
 const COLORS = {
@@ -137,7 +138,7 @@ function starRow(index) {
 // ---------- DOORS ----------
 
 function doorsScreen() {
-  const list = el("div");
+  const list = el("div", position ? { "data-private": "" } : {});
   const title = header("", "title");
   function fill() {
     const found = sites.map((site, index) => ({ site, index, miles: measure(site).miles }))
@@ -151,7 +152,7 @@ function doorsScreen() {
   const invite = isStaff()
     ? "WHERE WILL YOU BE WELCOMING EXPLORERS? PRESS I'M HERE WHEN YOU'VE ARRIVED AND ARE READY TO CHECK PEOPLE IN."
     : "WHICH OPEN DOOR WILL YOU EXPLORE? PRESS I'M HERE WHEN YOU'VE ARRIVED AND A VOLUNTEER WILL CHECK YOU IN.";
-  const search = el("input", { type: "search", placeholder: "FILTER DOORS", ariaLabel: "Filter doors", value: query,
+  const search = el("input", { type: "search", placeholder: "FILTER DOORS", ariaLabel: "Filter doors", "data-private": "", value: query,
     oninput: (event) => { query = event.target.value; fill(); } });
   const only = el("input", { type: "checkbox", checked: openOnly, onchange: (event) => { openOnly = event.target.checked; fill(); } });
   fill();
@@ -166,7 +167,7 @@ function doorCard(site, index) {
   const here = state.here === index;
   const label = here ? (isStaff() ? "YOU ARE WELCOMING HERE" : "WAITING FOR A VOLUNTEER")
     : visit >= 0 && !isStaff() ? `CHECKED IN @ ${clockText(state.visits[visit].time)}` : "I'M HERE!";
-  return el("section", {}, siteMeta(site), el("div", { className: "card" },
+  return el("section", here || visit >= 0 ? { "data-private": "" } : {}, siteMeta(site), el("div", { className: "card" },
     el("div", { className: "row" }, el("h2", {}, site.name.toUpperCase()),
       visit >= 0 && el("span", { className: "medal", title: `DOOR NUMBER ${visit + 1}` }, `★ ${visit + 1}`)),
     button(label, () => arrive(index), { "data-part": "here", disabled: here || (visit >= 0 && !isStaff()) }), siteLinks(site)));
@@ -235,7 +236,7 @@ function explorerScreen() {
   if (state.visits.length) parts.push(el("p", { className: "ask" }, "DID YOU LIKE THESE DOORS? PLEASE GIVE EACH ONE A STAR RATING AFTER VISITING."));
   state.visits.map((visit, i) => ({ visit, number: i + 1 })).reverse().forEach(({ visit, number }) => {
     const site = sites[visit.site];
-    parts.push(el("section", {}, el("div", { className: "row meta" }, el("span", {}, `DOOR ${number}`), el("span", {}, clockText(visit.time))),
+    parts.push(el("section", { "data-private": "" }, el("div", { className: "row meta" }, el("span", {}, `DOOR ${number}`), el("span", {}, clockText(visit.time))),
       el("div", { className: "card" }, el("h2", {}, site.name.toUpperCase()), starRow(visit.site), siteLinks(site))));
   });
   return parts;
@@ -334,7 +335,7 @@ function chatScreen() {
     el("p", { className: "hello" }, `EVERYONE HERE IS MADE UP. NEW MESSAGES WAIT ${state.delay} SECONDS SO AN ADMIN CAN HIDE THEM.`),
     admin && button(state.chatOff ? "TURN THE CHAT BACK ON" : "SOS: TURN THE WHOLE CHAT OFF", () => { state.chatOff = !state.chatOff; render(); }),
     el("div", { className: "meta" }, log),
-    el("form", { className: "say", onsubmit: (event) => {
+    el("form", { className: "say", "data-private": "", onsubmit: (event) => {
       event.preventDefault();
       if (!text.value.trim()) return;
       const last = state.visits.at(-1);
@@ -351,12 +352,13 @@ function chatScreen() {
 
 function logsScreen() {
   // Made-up visitors, always the same for each door, plus whatever you did.
-  const rows = sites.map((site, index) => ({ site,
-    count: 12 + (index * 37) % 83 + census(state.served.filter((person) => person.site === index))
-      + (state.visits.some((visit) => visit.site === index) ? 1 : 0) })).sort((a, b) => b.count - a.count);
+  const rows = sites.map((site, index) => {
+    const yours = census(state.served.filter((person) => person.site === index)) + (state.visits.some((visit) => visit.site === index) ? 1 : 0);
+    return { site, yours, count: 12 + (index * 37) % 83 + yours };
+  }).sort((a, b) => b.count - a.count);
   return [header("LOGS", "logs"), el("p", { className: "hello" }, `WHICH DOORS ARE OPEN TODAY? CENSUS ${rows.reduce((sum, row) => sum + row.count, 0)}`),
     el("p", { className: "note" }, "These counts are made up, plus your own check-ins."),
-    rows.map(({ site, count }) => el("div", { className: "card" }, el("div", { className: "row" }, el("span", {}, site.name.toUpperCase()), el("span", {}, String(count)))))];
+    rows.map(({ site, count, yours }) => el("div", { className: "card", ...(yours && { "data-private": "" }) }, el("div", { className: "row" }, el("span", {}, site.name.toUpperCase()), el("span", {}, String(count)))))];
 }
 
 // ---------- settings and first visit ----------
@@ -383,7 +385,8 @@ function settings() {
   } },
   el("h2", {}, first ? "ARE YOU READY TO NAVIGATE DOORS OPEN BALTIMORE?" : "SETTINGS"),
   el("p", { className: "note" }, `A frozen, unofficial demo of a pilot app for ${eventName}. The event is over and the doors, hours and links may have changed. `
-    + "Everyone else here is made up. Your name, visits and messages stay in this browser."),
+    + "Everyone else here is made up. Your name, visits and messages stay in this browser."
+    + (document.querySelector('script[src="box.js"]') ? " This site records how its pages are used, without any of those." : "")),
   field("WHAT NAME SHOULD WE USE TO GREET YOU?", name), field("YOUR ROLE", role), !first && field("YOUR COLOR", color),
   !first && state.role === "admin" && field("CHAT DELAY", delay),
   el("button", { className: "main" }, first ? "OPEN DOORS" : "SAVE"),
